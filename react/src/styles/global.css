@@ -1,0 +1,249 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  color: #0f172a;
+}
+
+code {
+  font-size: 0.85em;
+  background: #f1f5f9;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+/* Layout (mirrors Vue runner) */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar h1 {
+  font-size: 1.1rem;
+  margin: 0 0 0.25rem;
+}
+
+.tag {
+  margin: 0 0 1.25rem;
+  font-size: 0.75rem;
+  color: #61dafb;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  margin-bottom: 0.25rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.nav-link:hover:not(.disabled) {
+  background: #1e293b;
+}
+
+.nav-link.active {
+  background: #61dafb;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.nav-link.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.nav-id {
+  font-size: 0.7rem;
+  opacity: 0.8;
+  min-width: 1.25rem;
+}
+
+.badge {
+  margin-left: auto;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.sidebar-foot {
+  margin-top: auto;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.sidebar-foot code {
+  color: #94a3b8;
+  background: transparent;
+}
+
+.content {
+  flex: 1;
+  padding: 2rem;
+  background: #f8fafc;
+}
+
+/* Concept 01 — UserCard */
+.demo {
+  max-width: 480px;
+}
+
+.hint {
+  color: #64748b;
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.user-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.user-card .avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #f1f5f9;
+}
+
+.user-card .info h3 {
+  margin: 0 0 0.25rem;
+}
+
+.user-card .email {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.user-card .company {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+/* Concept 02 — Task list & editor */
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.task-item button {
+  padding: 0.25rem 0.75rem;
+  cursor: pointer;
+}
+
+.editor {
+  padding: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.editor label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.editor input {
+  padding: 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+}
+
+.editor .actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.editor .actions button {
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+}
+
+/* Concept 03 — Local state */
+.demo.dark {
+  background: #1e293b;
+  color: #f1f5f9;
+  padding: 1rem;
+  border-radius: 8px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.demo.dark .hint {
+  color: #94a3b8;
+}
+
+.panel {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.demo.dark .panel {
+  border-color: #334155;
+}
+
+.count {
+  font-size: 1.25rem;
+  margin: 0 0 0.75rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.actions button,
+.panel > button {
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+}
