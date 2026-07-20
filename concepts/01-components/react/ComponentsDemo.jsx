@@ -9,15 +9,16 @@ import UserCard from './UserCard'
 
 export default function ComponentsDemo() {
   const [user, setUser] = useState({
-    name: 'Loading...',
+    name: '',
     email: '',
     company: { name: '' },
     username: 'user',
+    loading: true
   })
 
   useEffect(() => {
     fetchUser(1).then(({ data }) => {
-      if (data) setUser(data)
+      if (data) setUser({...data, loading: false})
     })
   }, [])
 
@@ -31,9 +32,12 @@ export default function ComponentsDemo() {
 
       <UserCard
         name={user.name}
+        subtitle={user.username}
         email={user.email}
         company={user.company.name}
         avatarSeed={user.username}
+        loading={user.loading}
+        variant="highlight"
       />
     </div>
   )

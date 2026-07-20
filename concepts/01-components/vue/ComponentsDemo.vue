@@ -13,9 +13,12 @@
 
     <UserCard
       :name="user.name"
+      :subtitle="user.username" 
       :email="user.email"
       :company="user.company.name"
       :avatar-seed="user.username"
+      :loading="user.loading"
+      variant="default"
     />
   </div>
 </template>
@@ -26,16 +29,18 @@ import { fetchUser } from '@shared/api/client'
 import UserCard from './UserCard.vue'
 
 const user = ref({
-  name: 'Loading...',
+  name: '',
   email: '',
   company: { name: '' },
   username: 'user',
-})
-
-onMounted(async () => {
-  const { data } = await fetchUser(1)
-  if (data) user.value = data
-})
+  loading: true,
+  })
+  
+  onMounted(async () => {
+    const { data } = await fetchUser(1)
+    if (data) user.value = data
+    user.value.loading = false
+  })
 </script>
 
 <style scoped>

@@ -1,5 +1,5 @@
 <template>
-  <article class="user-card">
+  <article class="user-card" :style="{borderColor: variant == 'default' ? '#e2e8f0' : '#28f89b'}" v-if="!loading">
   <img
     class="avatar"
     :src="`https://api.dicebear.com/7.x/avataaars/svg?seed=${avatarSeed}`"
@@ -7,18 +7,25 @@
   />
   <div class="info">
     <h3>{{ name }}</h3>
+    <p>{{ subtitle }}</p>
     <p class="email">{{ email }}</p>
     <p class="company">{{ company }}</p>
   </div>
+  </article>
+  <article class="user-card" v-else>
+    <p>Loading...</p>
   </article>
 </template>
 
 <script setup>
 defineProps({
   name: { type: String, required: true },
+  subtitle:{ type: String, required: true },
   email: { type: String, required: true },
   company: { type: String, required: true },
   avatarSeed: { type: String, default: 'user' },
+  loading: { type: Boolean, default: true},
+  variant: {type: String, default: 'default'}
 })
 </script>
 
